@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Skills 构建完全指南</title>
+    <!-- Inter Font implementation for Linear-like look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="glow-bg"></div>
+    <div class="glow-bg glow-bg-2"></div>
+
+    <nav class="navbar">
+        <div class="logo">Claude <span>Skills</span></div>
+        <ul class="nav-links">
+            <li><a href="#intro">简介</a></li>
+            <li><a href="#fundamentals">基础知识</a></li>
+            <li><a href="#planning">规划与设计</a></li>
+            <li><a href="#testing">测试与迭代</a></li>
+            <li><a href="#patterns">模式与最佳实践</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button id="theme-toggle" class="btn-icon" aria-label="Toggle Dark/Light Mode">
+                <!-- Sun Icon -->
+                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <!-- Moon Icon -->
+                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+            <a href="https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf"
+                target="_blank" class="btn-primary">获取原版PDF</a>
+        </div>
+    </nav>
+
+    <main>
+        <header class="hero">
+            <div class="hero-badge">2026 Developer Resource</div>
+            <h1 class="hero-title">构建 Claude Skills 的完全指南</h1>
+            <p class="hero-subtitle">将 Claude 的原生能力转化为可靠、优化的自动化工作流。本指南涵盖了从结构设计到测试、分发的各个环节。</p>
+            <div class="hero-actions">
+                <a href="#intro" class="btn-primary btn-large">开始阅读</a>
+                <a href="#fundamentals" class="btn-secondary btn-large">直接了解基础</a>
+            </div>
+        </header>
+
+        <section id="intro" class="section">
+            <div class="section-header">
+                <span class="section-tag">01 - Introduction</span>
+                <h2>简介</h2>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-icon">⚡️</div>
+                    <h3>什么是 Skill？</h3>
+                    <p>Skill（技能）是一组指令——以一个简单文件夹的形式打包——用于教会 Claude 如何处理特定的任务或工作流。与其在每次对话中重复你的偏好、流程和领域专业知识，Skill
+                        让你<strong>“教一次，次次受益”</strong>。</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🧩</div>
+                    <h3>为什么使用 Skills？</h3>
+                    <p>当你拥有可重复的工作流时（例如从规范生成前端设计、遵循团队风格指南创建文档、或编排多步流程），Skills 能发挥巨大作用。结合 MCP（模型上下文协议）集成，Skills
+                        能将纯粹的工具访问转化为可靠的工作流。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="fundamentals" class="section">
+            <div class="section-header">
+                <span class="section-tag">02 - Fundamentals</span>
+                <h2>基础知识</h2>
+            </div>
+            <div class="card full-width-card">
+                <h3>Skill 的结构</h3>
+                <p>一个标准的 Skill 文件夹包含以下内容：</p>
+                <div class="code-block">
+                    your-skill-name/
+                    ├── SKILL.md <span class="comment"># [必需] - 主技能文件（包含YAML核心信息与指令）</span>
+                    ├── scripts/ <span class="comment"># [可选] - 可执行代码 (Python, Bash 等)</span>
+                    ├── references/ <span class="comment"># [可选] - 需要时加载的参考文档</span>
+                    └── assets/ <span class="comment"># [可选] - 模板、字体、图标等资源</span>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="card card-small">
+                    <h4>渐进式披露</h4>
+                    <p>首层YAML元数据保留在系统提示词中，主体内容判断符合需求后加载，子文件夹内的文档按需读取。最小化 Token 占用。</p>
+                </div>
+                <div class="card card-small">
+                    <h4>可组合性</h4>
+                    <p>Claude 可以同时加载多个 Skills。你的 Skill 应该设计为能够与其他能力协同工作，而不是假设它是唯一的能力。</p>
+                </div>
+                <div class="card card-small">
+                    <h4>便携性 (Portability)</h4>
+                    <p>创建一次，即可在 Claude.ai、Claude Code 以及 API 的各种场景中统一运行。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="planning" class="section">
+            <div class="section-header">
+                <span class="section-tag">03 - Planning & Design</span>
+                <h2>规划与设计</h2>
+            </div>
+            <div class="feature-layout">
+                <div class="feature-text">
+                    <h3>从用例和成功指标开始</h3>
+                    <p>在编写代码前，先明确 2-3 个具体的用例。例如：“项目 Sprint 规划”包含触发词和多个清晰步骤。同时，设定明确的成功指标。</p>
+                    <ul class="styled-list">
+                        <li><strong>定性评估：</strong> 用户是否不再需要提示 Claude 下一步做什么？</li>
+                        <li><strong>定量评估：</strong> 统计工具调用次数，保证 0 次 API 失败。</li>
+                        <li><strong>常见分类：</strong> 文档创建、工作流自动化、MCP 增强等。</li>
+                    </ul>
+                </div>
+                <div class="feature-code">
+                    <div class="code-header">关键：YAML Frontmatter</div>
+                    <div class="code-block yaml">
+                        ---
+                        name: your-skill-name
+                        description: 分析 Figma 设计稿并生成开发文档。当用户上传.fig文件或提到"设计规范"、"交接"时使用。
+                        ---
+                    </div>
+                    <div class="warning-box">
+                        <strong>注意：</strong> 名称必须为 kebab-case，不可有空格；description 必须包含“做什么”以及“何时触发”。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testing" class="section">
+            <div class="section-header">
+                <span class="section-tag">04 - Testing & Iteration</span>
+                <h2>测试与迭代</h2>
+            </div>
+            <div class="grid-2">
+                <div class="card test-card">
+                    <div class="status-indicator"></div>
+                    <h3>1. 触发测试 (Triggering)</h3>
+                    <p>确保能够在诸如“帮我建立新项目”的明显意图以及相关的模糊表述中被触发，而在询问天气等无关话题时不被激活。</p>
+                </div>
+                <div class="card test-card">
+                    <div class="status-indicator warning"></div>
+                    <h3>2. 迭代反馈修正</h3>
+                    <p><strong>如果触发过少：</strong> 在 description 中增加更具体的行业术语关键字。</p>
+                    <p><strong>如果触发过多：</strong> 增加反向触发限制条件（例如：专注于在线支付流程，不要用于一般的财务查询）。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="patterns" class="section">
+            <div class="section-header">
+                <span class="section-tag">05 - Patterns</span>
+                <h2>常见模式与最佳实践</h2>
+            </div>
+            <div class="grid-3 pattern-grid">
+                <div class="card pattern-card">
+                    <h4>顺序编排</h4>
+                    <p>明确步骤顺序（创建账号 -> 设支付 -> 发邮件），明确步骤的依赖和发生错误时的回滚机制。</p>
+                </div>
+                <div class="card pattern-card">
+                    <h4>多 MCP 协同</h4>
+                    <p>工作流跨越多个服务：从 Figma 导出 -> 保存到 Drive -> 在 Linear 创建研发任务 -> 发送 Slack 通知。</p>
+                </div>
+                <div class="card pattern-card">
+                    <h4>迭代优化</h4>
+                    <p>生成初稿后，执行内置验证脚本（如 `check_report.py`），发现缺失再循环修正，最终达成高质量输出。</p>
+                </div>
+            </div>
+
+            <div class="troubleshoot-box">
+                <h3>常见故障排除</h3>
+                <ul class="troubleshoot-list">
+                    <li><strong>文件命名：</strong> 必须严格叫 <code>SKILL.md</code>（区分大小写，不允许叫技能文件或README）。</li>
+                    <li><strong>指令未被执行：</strong> 指令过于冗长？使用编号列表；关键指令放在最开头；使用 <code>CRITICAL:</code> 进行醒目标注。</li>
+                    <li><strong>上下文过大变慢：</strong> 把详细说明放到 <code>references/</code> 文件夹内进行动态引用。</li>
+                </ul>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-logo">Claude <span>Skills</span></div>
+                <p>Based on Anthropic Official Guide &copy; 2026</p>
+            </div>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
